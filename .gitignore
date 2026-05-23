@@ -1,0 +1,14 @@
+# Composer - Local dependencies generated.
+/vendor/
+
+# IDE (PHPStorm).
+.idea/
+
+# MacOS files.
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Static Analysis.
+.php-cs-fixer.cache
+.php-cs-fixer.php

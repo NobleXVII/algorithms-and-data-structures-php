@@ -1,0 +1,14 @@
+{
+  "name": "daniel/php-data-structures",
+  "version": "0.0.2",
+  "description": "A collection of data structures implemented in PHP.",
+  "type": "for-learn-only",
+  "autoload": {
+    "psr-4": {
+      "App\\": "src/"
+    }
+  },
+  "require": {
+
+  }
+}
