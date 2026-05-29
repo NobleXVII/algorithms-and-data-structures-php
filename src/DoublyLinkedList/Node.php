@@ -7,9 +7,9 @@ namespace App\DoublyLinkedList;
 class Node
 {
     public function __construct(
+        public string $data,
         public ?Node $next = null,
         public ?Node $prev = null,
-        public string $data,
     ) {
     }
 }
