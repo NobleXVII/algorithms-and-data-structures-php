@@ -31,26 +31,13 @@ class DoublyLinkedList
 
             return $this;
         }
-
-        if ($this->head === $this->tail) {
-            $this->head->next = $newNode;
-            $newNode->prev = $this->head;
-            $this->tail = $newNode;
-
-            return $this;
-        }
-
         $currentNode = $this->head;
-        while($currentNode !== null) {
-            if ($currentNode->next === null) {
-                $currentNode->next = $newNode;
-                $this->tail = $newNode;
-
-                break;
-            }
-
+        while ($currentNode !== $this->tail) {
             $currentNode = $currentNode->next;
         }
+
+        $currentNode->next = $newNode;
+        $this->tail = $newNode;
 
         return $this;
     }
