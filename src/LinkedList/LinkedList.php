@@ -214,7 +214,7 @@ class LinkedList
 
     /**
      * Searchs a Node by its value.
-     * 
+     *
      * @param string $value The value to search for.
      * @return void
      */
@@ -238,7 +238,7 @@ class LinkedList
     /**
      * Searchs a Node by its position.
      * Using 1-based indexing.
-     * 
+     *
      * @param int $position The position of the value to search for.
      * @return void
      */
@@ -267,17 +267,17 @@ class LinkedList
      * After that, both pointers will be moving on. The fast pointer eventually and firstly gets
      * a null value for be thrown first, and when it will be null, the current position
      * where slow pointer is, is the target position.
-     * 
+     *
      * See this example of Linked list about 5 elements: 'A' -> 'B' -> 'C' -> 'D' -> 'E'.
      * And we want to retrieve data from 2nd postion reversed.
-     * 
+     *
      * Head is not null and $position is not lower than 1.
-     * 
+     *
      * $fast = 'A' and $slow = 'B' (I'm using their values only for visual reference).
-     * 
+     *
      * For loop will do two iterations, because between 0 and 2 has two positions, zero and one.
      * This meaning that $fast is now holding Node with 'C' value.
-     * 
+     *
      * While asks if $fast is equals to null, no so enter to while loop and do the statements to move pointers.
      * By this first one iteration:
      * $slow = 'B' and $fast = 'D'.
@@ -286,11 +286,11 @@ class LinkedList
      * Fast is not null again so, next iteration:
      * $slow = 'D' and $fast = NULL.
      * Fast is now null, won't enter in cycle again and move to the last statements to print and return 'D' as data.
-     * 
+     *
      * That's like a mirror, moving positions first as "normal" way, meanwhile another stands and waiting. And after that,
      * both pointers will moving on till fast smash with NULL and slow in the requested position. Slow keeps safe distance (window) from fast.
      * There are 'n' positive positions from slow to last; but there are the same 'n' negative positions from fast to slow.
-     * 
+     *
      * @param int $position
      * @return string|null
      */
@@ -328,7 +328,7 @@ class LinkedList
         $fast = $this->head;
         $slow = $this->head;
 
-        while($fast !== null && $fast->next !== null) {
+        while ($fast !== null && $fast->next !== null) {
             $slow = $slow->next;
             $fast = $fast->next->next;
         }
@@ -352,7 +352,7 @@ class LinkedList
         while ($curr !== null) {
             $next = $curr->next;
             $curr->next = $prev;
-            
+
             $prev = $curr;
             $curr = $next;
         }
