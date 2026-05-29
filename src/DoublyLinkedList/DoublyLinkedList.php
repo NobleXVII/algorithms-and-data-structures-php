@@ -9,6 +9,11 @@ class DoublyLinkedList
     public ?Node $head = null;
     public ?Node $tail = null;
 
+    public function isListEmpty(): bool
+    {
+        return $this->head === null && $this->tail === null;
+    }
+
     public function checkEmptyList(): void
     {
         if ($this->isListEmpty()) {
@@ -16,28 +21,36 @@ class DoublyLinkedList
         }
     }
 
-    public function isListEmpty(): bool
-    {
-        return $this->head === null && $this->tail === null;
-    }
-
     public function insertToEnd(string $value): self
     {
         $newNode = new Node(data: $value);
-
         if ($this->isListEmpty()) {
             $this->head = $newNode;
             $this->tail = $newNode;
 
             return $this;
         }
-        $currentNode = $this->head;
-        while ($currentNode !== $this->tail) {
-            $currentNode = $currentNode->next;
+
+        $this->tail->next = $newNode;
+        $newNode->prev = $this->tail;
+        $this->tail = $newNode;
+
+        return $this;
+    }
+
+    public function insertToStart(string $value): self
+    {
+        $newNode = new Node(data: $value);
+        if ($this->isListEmpty()) {
+            $this->head = $newNode;
+            $this->tail = $newNode;
+
+            return $this;
         }
 
-        $currentNode->next = $newNode;
-        $this->tail = $newNode;
+        $this->head->prev = $newNode;
+        $newNode->next = $this->head;
+        $this->head = $newNode;
 
         return $this;
     }
@@ -57,6 +70,8 @@ class DoublyLinkedList
         }
 
         echo "NULL" . PHP_EOL;
+
+        echo "HEAD is: " . $this->head->data . ". TAIL is: " . $this->tail->data . "." . PHP_EOL;
 
         return $this;
     }
