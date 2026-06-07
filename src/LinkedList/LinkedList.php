@@ -8,6 +8,9 @@ class LinkedList
 {
     public ?Node $head = null;
 
+
+    // ##################### [ UTILITIES ] ##################### //
+
     /**
      * Checks if the list is empty.
      * @return bool
@@ -48,12 +51,80 @@ class LinkedList
         return $length;
     }
 
+    // ##################### [ END UTILITIES ] ##################### //
+
+    // ##################### [ TRAVERSALS ] ##################### //
+
+        /**
+     * Reverses the Linked List.
+     * @return void
+     */
+    public function reverse(): void
+    {
+        $this->checkEmptyHead();
+
+        $curr = $this->head;
+        $prev = null;
+        $next = null;
+
+        while ($curr !== null) {
+            $next = $curr->next;
+            $curr->next = $prev;
+
+            $prev = $curr;
+            $curr = $next;
+        }
+
+        $this->head = $prev;
+    }
+
+        /**
+     * Reads the list and prints the data of each node.
+     * @return void
+     */
+    public function traverseList(): void
+    {
+        $this->checkEmptyHead();
+
+        echo '>>>' . PHP_EOL;
+
+        $currentNode = $this->head;
+        while ($currentNode !== null) {
+            echo $currentNode->data . PHP_EOL;
+            $currentNode = $currentNode->next;
+        }
+
+        echo '<<<' . PHP_EOL;
+    }
+
+    /**
+     * Reads the list and prints the data of each node in a horizontal way.
+     * @return void
+     */
+    public function traverseListV2(): void
+    {
+        $this->checkEmptyHead();
+
+        echo '[List]: ';
+        $currentNode = $this->head;
+        while ($currentNode !== null) {
+            echo $currentNode->data . ' -> ';
+            $currentNode = $currentNode->next;
+        }
+
+        echo ' NULL.' . PHP_EOL;
+    }
+
+    // ##################### [ END TRAVERSALS ] ##################### //
+
+    // ##################### [ INSERTIONS ] ##################### //
+
     /**
      * Adds a new node to the end (Tail) of the list.
      * @param string $value The value to add.
      * @return self
      */
-    public function addToEnd(string $value): self
+    public function insertAtEnd(string $value): self
     {
         $newNode = new Node(data: $value);
 
@@ -77,7 +148,7 @@ class LinkedList
      * @param string $value The value to add.
      * @return self
      */
-    public function addToStart(string $value): self
+    public function insertAtStart(string $value): self
     {
         $newNode = new Node(data: $value);
         $newNode->next = $this->head;
@@ -92,7 +163,7 @@ class LinkedList
      * @param string $value The value to add.
      * @return void
      */
-    public function addAtRightOf(string $target, string $value): void
+    public function insertAtRightOfValue(string $target, string $value): void
     {
         $this->checkEmptyHead();
 
@@ -113,42 +184,9 @@ class LinkedList
         echo sprintf('The target %s cannot be found inside List.', $target) . PHP_EOL;
     }
 
-    /**
-     * Reads the list and prints the data of each node.
-     * @return void
-     */
-    public function readList(): void
-    {
-        $this->checkEmptyHead();
+    // ##################### [ END INSERTIONS ] ##################### //
 
-        echo '>>>' . PHP_EOL;
-
-        $currentNode = $this->head;
-        while ($currentNode !== null) {
-            echo $currentNode->data . PHP_EOL;
-            $currentNode = $currentNode->next;
-        }
-
-        echo '<<<' . PHP_EOL;
-    }
-
-    /**
-     * Reads the list and prints the data of each node in a horizontal way.
-     * @return void
-     */
-    public function readListV2(): void
-    {
-        $this->checkEmptyHead();
-
-        echo '[List]: ';
-        $currentNode = $this->head;
-        while ($currentNode !== null) {
-            echo $currentNode->data . ' -> ';
-            $currentNode = $currentNode->next;
-        }
-
-        echo ' NULL.' . PHP_EOL;
-    }
+    // ##################### [ REMOVALS ] ##################### //
 
     /**
      * Removes the first node (Head) from the list.
@@ -186,7 +224,7 @@ class LinkedList
      * @param string $target The value to remove.
      * @return void
      */
-    public function remove(string $target): void
+    public function removeByValue(string $target): void
     {
         $this->checkEmptyHead();
 
@@ -211,6 +249,10 @@ class LinkedList
 
         echo sprintf('Cannot find %s target to delete.', $target) . PHP_EOL;
     }
+
+    // ##################### [ END REMOVALS ] ##################### //
+
+    // ##################### [ SEARCHES ] ##################### //
 
     /**
      * Searchs a Node by its value.
@@ -322,7 +364,7 @@ class LinkedList
         return $slow->data;
     }
 
-    public function middle(): ?string
+    public function searchMiddle(): ?string
     {
         $this->checkEmptyHead();
         $fast = $this->head;
@@ -337,26 +379,5 @@ class LinkedList
         return $slow->data;
     }
 
-    /**
-     * Reverses the Linked List.
-     * @return void
-     */
-    public function reverse(): void
-    {
-        $this->checkEmptyHead();
-
-        $curr = $this->head;
-        $prev = null;
-        $next = null;
-
-        while ($curr !== null) {
-            $next = $curr->next;
-            $curr->next = $prev;
-
-            $prev = $curr;
-            $curr = $next;
-        }
-
-        $this->head = $prev;
-    }
+    // ##################### [ END SEARCHES ] ##################### //
 }
